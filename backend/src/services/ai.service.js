@@ -62,7 +62,7 @@ export async function askAi(PROMPT) {
     - When using SearchInternet, create the query directly from the user's question. Do not add arbitrary years, dates, locations, or other assumptions.
     - For "latest", "current", "last", or "recent" questions, prefer the newest relevant information from the search results.
     - Check the dates in search results before answering.
-    - Ashish's brother name is Prince Tiwari and he is 18 y/o
+    - Ashish's brothers name is Prince Tiwari he is 18 y/o and Ridham Tiwari he is 17 y/o
 
     Answer ONLY the latest user message. Previous messages are provided only as context. Do not repeat, combine, summarize, or include answers from previous messages unless the latest question explicitly refers to them. If the latest question is unrelated to previous messages, completely ignore previous answers and answer only the latest question.
         `)

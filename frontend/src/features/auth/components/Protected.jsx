@@ -17,11 +17,6 @@ const Protected = ({ children }) => {
                 {/* Loading Content */}
                 <div className="relative flex flex-col items-center text-center px-6">
 
-                    {/* Logo */}
-                    <h1 className="text-3xl font-semibold tracking-tight text-white mb-10">
-                        Qevro<span className="text-indigo-400">Ai.</span>
-                    </h1>
-
                     {/* Animated Loader */}
                     <div className="relative w-14 h-14 mb-7">
 
@@ -45,13 +40,6 @@ const Protected = ({ children }) => {
                     <p className="text-gray-500 text-sm mt-2">
                         Just a moment... getting things ready.
                     </p>
-
-                    {/* Animated Dots */}
-                    <div className="flex items-center gap-1.5 mt-6">
-                        <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-bounce [animation-delay:0ms]" />
-                        <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-bounce [animation-delay:150ms]" />
-                        <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 animate-bounce [animation-delay:300ms]" />
-                    </div>
 
                 </div>
             </div>

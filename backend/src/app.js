@@ -26,6 +26,12 @@ app.get('/', (req,res)=>{
     })
 })
 
+app.get('/health', (req,res)=>{
+    return res.json({
+        message: 'Health Okay!...',
+    })
+})
+
 /*
 @des: Route for all the incoming requests on authRouter
 */

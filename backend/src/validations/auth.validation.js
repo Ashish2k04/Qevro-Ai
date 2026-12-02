@@ -1,18 +1,17 @@
 import {body, validationResult} from 'express-validator';
 
+const authValidation = function(req, res, next) {
+    const errors = validationResult(req);
 
-const authValidation = function(req,res,next){
-    const error = validationResult(req);
+    if (!errors.isEmpty()) {
+        return res.status(400).json({
+            success: false,
+            errors: errors.array()
+        });
+    }
 
-    if(error.isEmpty()){
-        return next()
-    };
-
-    return res.status(200).json({
-        error: error.array()
-    });
-}
-
+    next();
+};
 
 export const Registervalidator = [
     body('username').trim().notEmpty().withMessage('Username is required!').matches(/^[a-zA-Z0-9_]+$/).withMessage("Username can only contain letters, numbers and underscores").isLength({min: 3, max: 30}).withMessage('Minimum 3 and Maximum 30 characters required!'),

@@ -2,13 +2,18 @@ import { Link, useNavigate, Navigate } from 'react-router'
 import { useState } from 'react';
 import { Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '../hook/useAuth';
-import {useSelector} from 'react-redux';
+import { useSelector } from 'react-redux';
+import VerifyEmailModal from '../components/VerifyEmailModal';
+import UserNotFoundModal from '../components/UserNotFoundModal';
 
 const Login = () => {
 
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
     const [showPassword, setShowPassword] = useState(false);
+    const [isLoading, setIsLoading] = useState(false);
+    const [showVerifyModal, setShowVerifyModal] = useState(false);
+    const [showNotFoundModal, setShowNotFoundModal] = useState(false);
     const navigation = useNavigate();
     const {user, loading} = useSelector(state => state.auth);
 
@@ -16,14 +21,23 @@ const Login = () => {
 
     const submitForm = async (event) => {
       event.preventDefault();
-      
-      const payload = {
-        email,
-        password
-      }
+      setIsLoading(true);
+      try {
+        const payload = { email, password };
+        await handleLogin(payload);
+        navigation('/');
+      } catch (err) {
+        const status = err.response?.status;
+        const msg = err.response?.data?.message?.toLowerCase() || '';
 
-      const res = await handleLogin(payload)
-      navigation('/');
+        if (status === 403 || msg.includes('verify')) {
+          setShowVerifyModal(true);
+        } else if (status === 404 || msg.includes("don't exists") || msg.includes("not exist") || msg.includes("no account")) {
+          setShowNotFoundModal(true);
+        }
+      } finally {
+        setIsLoading(false);
+      }
     }
 
    if(!loading && user){
@@ -31,12 +45,27 @@ const Login = () => {
    }
 
   return (
-    <div className="min-h-screen bg-[#f7f7f5] flex select-none">
+    <>
+      {showVerifyModal && (
+        <VerifyEmailModal
+          email={email}
+          onClose={() => setShowVerifyModal(false)}
+        />
+      )}
 
-      {/* LEFT — Login */}
-      <div
-        className="w-full lg:w-1/2 m-4 mr-0 rounded-l-3xl
-        bg-gray-900 relative overflow-hidden
+      {showNotFoundModal && (
+        <UserNotFoundModal
+          email={email}
+          onClose={() => setShowNotFoundModal(false)}
+        />
+      )}
+
+      <div className="min-h-screen bg-[#f7f7f5] flex select-none">
+
+        {/* LEFT — Login */}
+        <div
+          className="w-full lg:w-1/2 m-4 mr-0 rounded-l-3xl
+          bg-gray-900 relative overflow-hidden
         flex items-center justify-center px-6 py-10"
       >
 
@@ -153,13 +182,20 @@ const Login = () => {
             {/* Login Button */}
             <button
               type="submit"
+              disabled={isLoading}
               className="w-full h-12 rounded-lg bg-indigo-600 text-white
               text-sm font-medium cursor-pointer
               transition-all duration-200
               hover:bg-indigo-500 hover:scale-[1.02]
-              active:scale-[0.98]"
+              active:scale-[0.98] disabled:opacity-80 disabled:cursor-not-allowed disabled:scale-100"
             >
-              Log in
+              {isLoading ? (
+                <span className="flex items-center justify-center gap-1">
+                  <span className="w-1.5 h-1.5 bg-white rounded-full animate-bounce" style={{animationDelay:'0ms'}}/>
+                  <span className="w-1.5 h-1.5 bg-white rounded-full animate-bounce" style={{animationDelay:'150ms'}}/>
+                  <span className="w-1.5 h-1.5 bg-white rounded-full animate-bounce" style={{animationDelay:'300ms'}}/>
+                </span>
+              ) : 'Log in'}
             </button>
 
           </form>
@@ -250,7 +286,8 @@ const Login = () => {
       </div>
 
     </div>
-  );
+  </>
+);
 };
 
 export default Login;

@@ -24,7 +24,7 @@ const ChatMessages = ({ messages, loading, isEmptyChat, messagesEndRef, username
                                     {item.content}
                                 </div>
                             ) : (
-                                <div className="w-full rounded-3xl border-0 lg:border border-gray-800 bg-black/80 shadow-2xl px-5 py-6 sm:px-8 sm:py-8 overflow-hidden">
+                                <div className="w-full px-5 py-6 sm:px-8 sm:py-8 overflow-hidden">
                                     <ReactMarkdown
                                         remarkPlugins={[remarkGfm]}
                                         components={{
@@ -124,7 +124,7 @@ const ChatMessages = ({ messages, loading, isEmptyChat, messagesEndRef, username
 
                     {loading && (
                         <div className="flex justify-start">
-                            <div className="w-full rounded-3xl border-0 lg:border border-gray-800 bg-black/80 shadow-2xl px-5 py-6 sm:px-8 sm:py-8">
+                            <div className="w-full px-5 py-6 sm:px-8 sm:py-8">
                                 <div className="flex items-center text-gray-400">
                                     <BotMessageSquare
                                         size={19}

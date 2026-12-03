@@ -488,6 +488,8 @@ async function resetPassword(req, res, next) {
         }
 
         user.password = newPassword;
+        user.passwordChangedAt = new Date();
+
         await user.save();
 
         return res.status(200).json({

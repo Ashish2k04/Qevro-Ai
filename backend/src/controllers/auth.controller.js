@@ -374,9 +374,9 @@ async function verifyEmailToken(req, res, next) {
             });
         }
 
-        return res.status(201).json({
-            message: 'Reset password email sent!',
-            success: true
+        return res.status(200).json({
+            success: true,
+            message: 'If an account exists with this email, a reset link will be sent.'
         });
     }
     catch (err) {

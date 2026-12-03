@@ -11,7 +11,7 @@ authRouter.post('/logout', tokenVerification, logOutController);
 authRouter.get('/verify-email', verifyEmail);
 authRouter.get('/get-me', tokenVerification, getMeController);
 authRouter.post('/verify-email-token', verifyEmailToken);
-authRouter.post('/reset-password', resetPassword);
+authRouter.get('/reset-password', resetPassword);
 
 export default authRouter;
 

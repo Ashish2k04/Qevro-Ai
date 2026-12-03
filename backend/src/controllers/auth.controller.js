@@ -380,6 +380,50 @@ async function verifyEmailToken(req, res, next) {
     }
 };
 
+async function verifyResetToken(req, res, next) {
+    try {
+        const { token } = req.query;
+
+        if (!token) {
+            return res.status(400).json({
+                success: false,
+                message: 'Reset token is required.'
+            });
+        }
+
+        const decoded = jwt.verify(token, process.env.JWT_SECRET);
+
+        if (decoded.purpose !== 'password-reset') {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid reset token.'
+            });
+        }
+
+        const user = await userModel.findOne({
+            email: decoded.email
+        });
+
+        if (!user) {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid reset token.'
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: 'Reset token is valid.'
+        });
+
+    } catch (err) {
+        return res.status(400).json({
+            success: false,
+            message: 'Reset token is invalid or expired.'
+        });
+    }
+}
+
 async function resetPassword(req, res, next) {
     try {
         const { token } = req.query;
@@ -425,5 +469,5 @@ async function resetPassword(req, res, next) {
 export {
     registerCtrl, verifyEmail, loginCtrl,
     getMeController, logOutController, verifyEmailToken,
-    resetPassword
+    verifyResetToken, resetPassword
 };

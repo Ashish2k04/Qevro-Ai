@@ -3,7 +3,7 @@ import Login from '../features/auth/pages/Login.jsx';
 import Register from '../features/auth/pages/Register.jsx';
 import Dashboard from '../features/chat/pages/Dashboard.jsx';
 import Protected from '../features/auth/components/Protected.jsx';
-import PrivacyPolicy from '../features/pages/PrivacyPolicy.jsx';
+import {PrivacyPolicy} from '../features/pages/PrivacyPolicy.jsx';
 import ForgotPassword from '../features/auth/components/ForgotPassword.jsx';
 import ResetPassword from '../features/auth/components/ResetPassword.jsx';
 

@@ -345,7 +345,11 @@ async function verifyEmailToken(req, res, next) {
         };
 
         const token = jwt.sign(
-            { email: isExists.email, purpose: 'password-reset' },
+            {
+                email: isExists.email,
+                purpose: 'password-reset',
+                issuedAtMs: Date.now()
+            },
             process.env.JWT_SECRET,
             { expiresIn: '15m' }
         );
@@ -413,6 +417,13 @@ async function verifyResetToken(req, res, next) {
             return res.status(400).json({
                 success: false,
                 message: 'Invalid reset token.'
+            });
+        }
+
+        if (user.passwordChangedAt && decoded.issuedAtMs <= user.passwordChangedAt.getTime()) {
+            return res.status(400).json({
+                success: false,
+                message: 'This reset link has already been used.'
             });
         }
 

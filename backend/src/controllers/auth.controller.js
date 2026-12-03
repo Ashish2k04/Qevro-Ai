@@ -480,6 +480,13 @@ async function resetPassword(req, res, next) {
             })
         }
 
+        if (user.passwordChangedAt && decode.issuedAtMs <= user.passwordChangedAt.getTime()) {
+            return res.status(400).json({
+                success: false,
+                message: 'This reset link has already been used.'
+            });
+        }
+
         user.password = newPassword;
         await user.save();
 

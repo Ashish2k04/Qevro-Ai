@@ -1,4 +1,5 @@
-import mongoose, { mongo } from "mongoose";
+
+import mongoose from "mongoose";
 import bcrypt from "bcryptjs";
 
 const userSchema = new mongoose.Schema({
@@ -9,7 +10,7 @@ const userSchema = new mongoose.Schema({
         trim: true
     },
     email: {
-        type:  String,
+        type: String,
         required: [true, 'Email required!'],
         unique: true,
         trim: true,
@@ -23,17 +24,22 @@ const userSchema = new mongoose.Schema({
     verified: {
         type: Boolean,
         default: false
+    },
+    passwordChangedAt: {
+        type: Date,
+        default: null
     }
-}, {timestamps: true});
+}, { timestamps: true });
 
-userSchema.pre('save', async function() {
-    if(!this.isModified('password')) return;
+userSchema.pre('save', async function () {
+    if (!this.isModified('password')) return;
+
     this.password = await bcrypt.hash(this.password, 10);
-})
+});
 
-userSchema.methods.comparePassword = async function(userPass) {
+userSchema.methods.comparePassword = async function (userPass) {
     return await bcrypt.compare(userPass, this.password);
-}
+};
 
 const userModel = mongoose.model('users', userSchema);
 

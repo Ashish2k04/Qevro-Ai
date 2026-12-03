@@ -33,3 +33,23 @@ export async function getMe() {
     const response = await api.get('/api/get-me');
     return response.data;
 }
+
+export async function requestPasswordReset(email) {
+    const response = await api.post('/api/verify-email-token', { email });
+    return response.data;
+}
+
+export async function verifyResetToken(token) {
+    const response = await api.get('/api/verify-reset-token', {
+        params: { token }
+    });
+    return response.data;
+}
+
+export async function resetPassword(token, newPassword) {
+    const response = await api.post('/api/reset-password', {
+        token,
+        newPassword
+    });
+    return response.data;
+}

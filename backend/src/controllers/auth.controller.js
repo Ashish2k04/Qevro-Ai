@@ -328,13 +328,14 @@ async function logOutController(req, res, next) {
     }
 }
 
-async function verifyEmail(req, res, next) {
+async function verifyEmailToken(req, res, next) {
 
     try {
 
         const { email } = req.body;
+        console.log(email);
 
-        const isExists = await userModel.findOne({ email });
+        const isExists = await userModel.findOne({email});
 
         if (!isExists) {
             return res.status(404).json({
@@ -414,6 +415,6 @@ async function resetPassword(req, res, next) {
 
 export {
     registerCtrl, verifyEmail, loginCtrl,
-    getMeController, logOutController, verifyEmail, 
+    getMeController, logOutController, verifyEmailToken, 
     resetPassword
 };

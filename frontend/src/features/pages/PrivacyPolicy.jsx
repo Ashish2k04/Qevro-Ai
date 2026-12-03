@@ -1,6 +1,6 @@
 import React from 'react';
 
-const PrivacyPolicy = () => {
+export const PrivacyPolicy = () => {
     return (
         <div className="min-h-screen bg-[#090d17] text-gray-300">
             <div className="mx-auto w-full max-w-4xl px-6 py-12 sm:px-8 lg:px-10">
@@ -259,4 +259,4 @@ const PrivacyPolicy = () => {
     );
 };
 
-export default PrivacyPolicy;
+//export default PrivacyPolicy;

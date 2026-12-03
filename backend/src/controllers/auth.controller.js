@@ -358,7 +358,7 @@ async function verifyEmailToken(req, res, next) {
                 <p>You have requested to reset your Qevro-Ai password.</p>
                 <p>Please click the link below to reset your password:</p>
 
-                <a href="${process.env.BACKEND_URI || 'https://qevro-ai.onrender.com'}/api/reset-password?token=${token}">
+                <a href="${process.env.FRONTEND_URI || 'https://qevro-ai.vercel.app'}/reset-password?token=${token}">
                     Reset Password
                 </a>
 
@@ -426,7 +426,21 @@ async function verifyResetToken(req, res, next) {
 
 async function resetPassword(req, res, next) {
     try {
-        const { token } = req.query;
+        const { token, newPassword } = req.body;
+
+        if (!token || !newPassword) {
+            return res.status(400).json({
+                success: false,
+                message: 'Token and new password are required.'
+            });
+        }
+
+        if (newPassword.length < 6 || newPassword.length > 12) {
+            return res.status(400).json({
+                success: false,
+                message: 'Password must be between 6 and 12 characters.'
+            });
+        }
 
         const decode = jwt.verify(token, process.env.JWT_SECRET);
 
@@ -449,8 +463,6 @@ async function resetPassword(req, res, next) {
                 error: "User not found"
             })
         }
-
-        const { newPassword } = req.body;
 
         user.password = newPassword;
         await user.save();

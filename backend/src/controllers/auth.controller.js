@@ -328,8 +328,92 @@ async function logOutController(req, res, next) {
     }
 }
 
+async function verifyEmail(req, res, next) {
+
+    try {
+
+        const { email } = req.body;
+
+        const isExists = await userModel.findOne({ email });
+
+        if (!isExists) {
+            return res.status(404).json({
+                success: false,
+                error: "User not found."
+            });
+        };
+
+        const token = jwt.sign(
+            { email: isExists.email },
+            process.env.JWT_SECRET
+        );
+
+        try {
+            await sendEmail({
+                to: isExists.email,
+                subject: "Reset your Qevro-Ai password",
+                html: `<p>Hello ${isExists.username}</p>
+                <p>You have requested to reset your Qevro-Ai password.</p>
+                <p>Please click the link below to reset your password:</p>
+
+                <a href="${process.env.BACKEND_URI || 'https://qevro-ai.onrender.com'}/api/reset-password?token=${token}">
+                    Reset Password
+                </a>
+
+                <p>If you did not request a password reset, please ignore this email.</p>
+                <p>Best regards, <br>The Qevro-Ai Team</p>`
+            });
+        } catch (mailErr) {
+            console.error('Failed to send reset password email:', mailErr.message);
+        }
+
+        return res.status(201).json({
+            message: 'Reset password email sent!',
+            success: true
+        });
+    }
+    catch (err) {
+        err.status = 500;
+        next(err);
+    }
+};
+
+async function resetPassword(req, res, next) {
+    try {
+        const {token} = req.query;
+
+        const decode = jwt.verify(token, process.env.JWT_SECRET);
+
+        const user = await userModel.findOne({
+            email: decode.email
+        });
+
+        if (!user) {
+            return res.status(400).json({
+                message: "Invalid token.",
+                success: false,
+                error: "User not found"
+            })
+        }
+
+        const { newPassword } = req.body;
+
+        user.password = newPassword;
+        await user.save();
+
+        return res.status(200).json({
+            message: "Password reset successful.",
+            success: true
+        });
+    }
+    catch (err) {
+        err.status = 400;
+        next(err);
+    }
+}
 
 export {
     registerCtrl, verifyEmail, loginCtrl,
-    getMeController, logOutController
+    getMeController, logOutController, verifyEmail, 
+    resetPassword
 };

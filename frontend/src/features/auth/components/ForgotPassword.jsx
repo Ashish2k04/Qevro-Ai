@@ -40,25 +40,18 @@ const ForgotPassword = () => {
 
                 <div className="relative w-full max-w-md">
 
-                    <div className="mb-10">
-                        <h1 className="text-3xl font-semibold tracking-tight text-white">
-                            Qevro<span className="text-indigo-400">Ai.</span>
-                        </h1>
-                    </div>
-
                     {!success ? (
                         <>
-                            <div className="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-6">
+                            <div className="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mb-6 mx-auto">
                                 <Mail className="text-indigo-400" size={23} />
                             </div>
 
-                            <h2 className="text-3xl font-semibold text-white tracking-tight">
+                            <h2 className="text-3xl font-semibold text-white tracking-tight text-center">
                                 Forgot password?
                             </h2>
 
-                            <p className="text-sm text-gray-400 mt-3 mb-8 leading-6">
-                                Enter your registered email address and
-                                we'll send you a password reset link.
+                            <p className="text-sm text-gray-400 mt-3 mb-8 leading-6 text-center">
+                                We'll send you a password reset link.
                             </p>
 
                             <form onSubmit={handleSubmit} className="space-y-5">

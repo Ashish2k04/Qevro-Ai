@@ -338,9 +338,9 @@ async function verifyEmailToken(req, res, next) {
         const isExists = await userModel.findOne({ email });
 
         if (!isExists) {
-            return res.status(404).json({
-                success: false,
-                error: "User not found."
+            return res.status(200).json({
+                success: true,
+                message: 'If an account exists with this email, a reset link will be sent.'
             });
         };
 
@@ -367,6 +367,11 @@ async function verifyEmailToken(req, res, next) {
             });
         } catch (mailErr) {
             console.error('Failed to send reset password email:', mailErr.message);
+
+            return res.status(500).json({
+                success: false,
+                message: 'Unable to send reset password email.'
+            });
         }
 
         return res.status(201).json({

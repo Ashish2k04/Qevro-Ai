@@ -108,7 +108,7 @@ export async function getChats(req, res, next) {
 
 export async function getMessages(req, res, next) {
     try {
-
+       console.log("UPDATED getMessages() EXECUTED");
         const { chatId } = req.params;
 
         const chat = await chatModel.findOne({

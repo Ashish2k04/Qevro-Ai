@@ -335,7 +335,7 @@ async function verifyEmailToken(req, res, next) {
         const { email } = req.body;
         console.log(email);
 
-        const isExists = await userModel.findOne({email});
+        const isExists = await userModel.findOne({ email });
 
         if (!isExists) {
             return res.status(404).json({
@@ -345,8 +345,9 @@ async function verifyEmailToken(req, res, next) {
         };
 
         const token = jwt.sign(
-            { email: isExists.email },
-            process.env.JWT_SECRET
+            { email: isExists.email, purpose: 'password-reset' },
+            process.env.JWT_SECRET,
+            { expiresIn: '15m' }
         );
 
         try {
@@ -381,9 +382,17 @@ async function verifyEmailToken(req, res, next) {
 
 async function resetPassword(req, res, next) {
     try {
-        const {token} = req.query;
+        const { token } = req.query;
 
         const decode = jwt.verify(token, process.env.JWT_SECRET);
+
+
+        if (decode.purpose !== 'password-reset') {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid reset token.'
+            });
+        }
 
         const user = await userModel.findOne({
             email: decode.email
@@ -415,6 +424,6 @@ async function resetPassword(req, res, next) {
 
 export {
     registerCtrl, verifyEmail, loginCtrl,
-    getMeController, logOutController, verifyEmailToken, 
+    getMeController, logOutController, verifyEmailToken,
     resetPassword
 };

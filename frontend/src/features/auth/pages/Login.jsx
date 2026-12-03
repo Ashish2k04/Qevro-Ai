@@ -163,15 +163,11 @@ const Login = () => {
                                         Password
                                     </label>
 
-                                    <a
-                                        href="#"
-                                        className="text-xs font-medium text-gray-400
-                                        hover:text-indigo-400 transition-colors duration-200
-                                        px-2 py-1 rounded-md hover:bg-indigo-50/10
-                                        cursor-pointer"
-                                    >
+                                    <Link
+                                        to="/forgot-password"
+                                        className="text-xs font-medium text-gray-400 hover:text-indigo-400 transition-colors duration-200 px-2 py-1 rounded-md hover:bg-indigo-50/10">
                                         Forgot password?
-                                    </a>
+                                    </Link>
 
                                 </div>
 

@@ -72,8 +72,8 @@ const ResetPassword = () => {
         e.preventDefault();
         setError('');
 
-        if (newPassword.length < 6 || newPassword.length > 12) {
-            setError('Password must be between 6 and 12 characters.');
+        if (newPassword.length < 6 || newPassword.length > 20) {
+            setError('Password must be between 6 and 20 characters.');
             return;
         }
 
@@ -156,7 +156,7 @@ const ResetPassword = () => {
                                         value={newPassword}
                                         onChange={(e) => setNewPassword(e.target.value)}
                                         minLength={6}
-                                        maxLength={12}
+                                        maxLength={20}
                                         required
                                         disabled={loading}
                                         className="w-full h-12 px-4 rounded-lg border border-gray-700 bg-white text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:opacity-60"
@@ -174,7 +174,7 @@ const ResetPassword = () => {
                                         value={confirmPassword}
                                         onChange={(e) => setConfirmPassword(e.target.value)}
                                         minLength={6}
-                                        maxLength={12}
+                                        maxLength={20}
                                         required
                                         disabled={loading}
                                         className="w-full h-12 px-4 rounded-lg border border-gray-700 bg-white text-sm text-gray-900 outline-none placeholder:text-gray-400 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 disabled:opacity-60"

@@ -451,10 +451,10 @@ async function resetPassword(req, res, next) {
             });
         }
 
-        if (newPassword.length < 6 || newPassword.length > 12) {
+        if (newPassword.length < 6 || newPassword.length > 20) {
             return res.status(400).json({
                 success: false,
-                message: 'Password must be between 6 and 12 characters.'
+                message: 'Password must be between 6 and 20 characters.'
             });
         }
 
